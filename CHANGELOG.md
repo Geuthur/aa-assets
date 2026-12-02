@@ -31,6 +31,7 @@ Section Order:
 ### Changed
 
 - CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed (the app is not published on PyPI)
+- CI: Python tests run on 3.12 to 3.14 (3.10 and 3.11 dropped) and also against MySQL 9.7
 
 ## [0.3.0] - 2026-11-28
 
