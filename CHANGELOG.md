@@ -90,6 +90,7 @@ Section Order:
 - The station branch in `get_location_type` returns `None` explicitly instead of the always-`None` `existing_location` after fetching the station from ESI; no change in behavior
 - Tests of `retry_task_on_esi_error` no longer depend on the time of day, they disable the daily downtime check unless they test it
 - `retry_task_on_esi_error` follows the app template: ESI outages retry after `DOWNTIME_TIMER` (10 minutes), the daily downtime (11:00-11:15 UTC) is checked (can be disabled with `DISABLE_DAILY_DOWNTIME_CHECK`), new `is_retryable_esi_error` and `DownTimeError`
+- Tests: the Alliance Auth 6 pre-release in the optional extra `tests-allianceauth-development` is raised to `>=6.0.0a2`
 
 ### Removed
 
