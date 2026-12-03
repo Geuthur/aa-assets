@@ -13,11 +13,11 @@ from allianceauth.authentication.models import Permission, User
 from eve_sde.models.types import ItemType
 
 # AA Assets
-from assets.helpers.discord import send_user_notification
 from assets.managers.general import GeneralManager
 from assets.managers.request import RequestManager
 from assets.models.assets import Assets
 from assets.providers import logger
+from assets.thirdparty.discord import send_user_notification
 
 
 def users_with_permission(
