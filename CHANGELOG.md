@@ -31,6 +31,7 @@ Section Order:
 ### Changed
 
 - Renamed permission tests to `tests/test_permissions.py`
+- Discord notifications moved to `assets/thirdparty/discord.py`, the module of the app template (adds `send_webhook_notification`); the embed colors live there instead of `constants.py`
 
 ### Changed
 
