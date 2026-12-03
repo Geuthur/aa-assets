@@ -30,6 +30,7 @@ Section Order:
 
 ### Changed
 
+- Frontend: aa-geuthur-react 2.0.0
 - Renamed permission tests to `tests/test_permissions.py`
 - Discord notifications moved to `assets/thirdparty/discord.py`, the module of the app template (adds `send_webhook_notification`); the embed colors live there instead of `constants.py`
 - Tests: the test extras include `allianceauth-discordbot`, `aa-discordnotify`, `discordproxy` and `dhooks-lite`, and the test settings the Discord service, so all Discord tests run instead of being skipped
