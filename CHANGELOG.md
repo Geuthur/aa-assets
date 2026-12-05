@@ -40,6 +40,7 @@ Section Order:
 - Discord notifications moved to `assets/thirdparty/discord.py`, the module of the app template (adds `send_webhook_notification`); the embed colors live there instead of `constants.py`
 - Tests: the test extras include `allianceauth-discordbot`, `aa-discordnotify`, `discordproxy` and `dhooks-lite`, and the test settings the Discord service, so all Discord tests run instead of being skipped
 - Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" test against Alliance Auth 6 / Django 6
+- CI: non-blocking job "AA Migration" upgrades a MariaDB database from Alliance Auth 5 to Alliance Auth 6 and checks that the data is kept (`.github/scripts/aa6-migration-check.sh`, app-specific `aa6_migration_check.py`)
 
 ### Changed
 
