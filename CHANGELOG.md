@@ -30,6 +30,7 @@ Section Order:
 
 ### Fixed
 
+- Security (dev only): `i18next-scanner` uses the app's i18next through `overrides` instead of its bundled i18next 23 (GHSA-6jcc-5g8w-32mx); new plural keys get `_one`/`_other` instead of `_plural`; minimatch 11.0.10 (GHSA-3924-r96c-gp9w)
 - Order notifications no longer call `format_html()` without arguments (deprecated in Django 5.0, `TypeError` since Django 6.0); the plain text message is passed as is
 - [FIX] Migrations depend on `eveonline.0019_v5squash` and `authentication.0025_v5squash` instead of older migrations that Alliance Auth 6 no longer ships
 
