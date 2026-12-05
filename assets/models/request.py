@@ -3,7 +3,6 @@
 # Django
 from django.db import models
 from django.utils import timezone
-from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 
 # Alliance Auth
@@ -164,7 +163,7 @@ class Request(models.Model):
             send_user_notification.delay(
                 user_id=approver.pk,
                 title=title,
-                message=format_html(msg),
+                message=msg,
                 embed_message=True,
                 level="info",
             )
@@ -186,7 +185,7 @@ class Request(models.Model):
         send_user_notification.delay(
             user_id=self.requesting_user.pk,
             title=title,
-            message=format_html(msg),
+            message=msg,
             embed_message=True,
             level="success",
         )
@@ -217,7 +216,7 @@ class Request(models.Model):
             send_user_notification.delay(
                 user_id=approver.pk,
                 title=title,
-                message=format_html(msg),
+                message=msg,
                 embed_message=True,
                 level="danger",
             )
@@ -239,7 +238,7 @@ class Request(models.Model):
         send_user_notification.delay(
             user_id=self.requesting_user.pk,
             title=title,
-            message=format_html(msg),
+            message=msg,
             embed_message=True,
             level="warning",
         )

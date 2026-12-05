@@ -28,6 +28,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- Order notifications no longer call `format_html()` without arguments (deprecated in Django 5.0, `TypeError` since Django 6.0); the plain text message is passed as is
+
 ### Changed
 
 - Frontend: aa-geuthur-react 2.0.0
