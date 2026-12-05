@@ -31,6 +31,7 @@ Section Order:
 ### Fixed
 
 - Order notifications no longer call `format_html()` without arguments (deprecated in Django 5.0, `TypeError` since Django 6.0); the plain text message is passed as is
+- [FIX] Migrations depend on `eveonline.0019_v5squash` and `authentication.0025_v5squash` instead of older migrations that Alliance Auth 6 no longer ships
 
 ### Changed
 
@@ -38,6 +39,7 @@ Section Order:
 - Renamed permission tests to `tests/test_permissions.py`
 - Discord notifications moved to `assets/thirdparty/discord.py`, the module of the app template (adds `send_webhook_notification`); the embed colors live there instead of `constants.py`
 - Tests: the test extras include `allianceauth-discordbot`, `aa-discordnotify`, `discordproxy` and `dhooks-lite`, and the test settings the Discord service, so all Discord tests run instead of being skipped
+- Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" test against Alliance Auth 6 / Django 6
 
 ### Changed
 
