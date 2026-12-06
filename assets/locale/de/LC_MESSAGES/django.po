@@ -9,7 +9,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-"
 "assets/\n"
 "POT-Creation-Date: 2026-11-28 00:03+0100\n"
-"PO-Revision-Date: 2026-11-23 06:20+0000\n"
+"PO-Revision-Date: 2026-12-06 08:26+0000\n"
 "Last-Translator: Geuthur <devgeuthur@gmail.com>\n"
 "Language-Team: German <https://weblate.geuthur.de/projects/allianceauth/aa-"
 "assets/de/>\n"
@@ -33,7 +33,7 @@ msgid "My Requests"
 msgstr "Meine Anfragen"
 
 msgid "Settings"
-msgstr ""
+msgstr "Einstellungen"
 
 msgid "Add Character"
 msgstr "Charakter hinzufügen"
@@ -45,25 +45,25 @@ msgid "Administration"
 msgstr "Verwaltung"
 
 msgid "No task selected."
-msgstr ""
+msgstr "Keine Aufgabe ausgewählt."
 
 msgid "Owner not found"
-msgstr ""
+msgstr "Eigentümer nicht gefunden"
 
 msgid "Request does not exist"
-msgstr ""
+msgstr "Die Anfrage existiert nicht"
 
 msgid "The asset does not exist."
-msgstr ""
+msgstr "Das Asset existiert nicht."
 
 msgid "Requested amount exceeds available quantity."
 msgstr "Die angeforderte Menge übersteigt die verfügbare Menge."
 
 msgid "Order created successfully."
-msgstr ""
+msgstr "Bestellung erfolgreich erstellt."
 
 msgid "The request cannot be changed in its current status."
-msgstr ""
+msgstr "Die Anfrage kann in ihrem aktuellen Status nicht geändert werden."
 
 msgid "Queued Clear All ETags"
 msgstr "Alle zwischengespeicherten ETags löschen - in Warteschlange eingereiht"
@@ -496,57 +496,61 @@ msgid "Can manage requests"
 msgstr "Kann Anfragen verwalten"
 
 msgid "Disabled"
-msgstr ""
+msgstr "Deaktiviert"
 
 msgid "Token Error"
-msgstr ""
+msgstr "Token-Fehler"
 
 msgid "Error"
-msgstr ""
+msgstr "Fehler"
 
 msgid "OK"
-msgstr ""
+msgstr "OK"
 
 msgid "Incomplete"
-msgstr ""
+msgstr "unvollständig"
 
 msgid "In Progress"
-msgstr ""
+msgstr "in Arbeit"
 
 msgid "Assets"
 msgstr "Assets"
 
 #, python-brace-format
 msgid "{requesting_user} has Requested a Order"
-msgstr ""
+msgstr "{requesting_user} hat eine Bestellung aufgegeben"
 
 #, python-brace-format
 msgid "{requesting_user} has requested the following items:{items}\n"
-msgstr ""
+msgstr "{requesting_user} hat folgende Gegenstände angefragt:{items}\n"
 
 #, python-brace-format
 msgid "{approver} has completed the Order for {requestor} ID: {request_id}."
 msgstr ""
+"{approver} hat die Bestellung von {requestor} abgeschlossen, ID: {request_id}"
+"."
 
 #, python-brace-format
 msgid "{approver} has completed the following items:{items}\n"
-msgstr ""
+msgstr "{approver} hat folgende Gegenstände abgeschlossen:{items}\n"
 
 #, python-brace-format
 msgid "{canceler} has canceled the Order for {requestor} ID: {request_id}."
 msgstr ""
+"{canceler} hat die Bestellung von {requestor} storniert, ID: {request_id}."
 
 #, python-brace-format
 msgid "{canceler} has canceled the following items:{items}\n"
-msgstr ""
+msgstr "{canceler} hat folgende Gegenstände storniert:{items}\n"
 
 #, python-brace-format
 msgid "{user} has reopened the Order for {requestor} ID: {request_id}."
 msgstr ""
+"{user} hat die Bestellung von {requestor} wieder geöffnet, ID: {request_id}."
 
 #, python-brace-format
 msgid "{user} has reopened the following items:{items}\n"
-msgstr ""
+msgstr "{user} hat folgende Gegenstände wieder geöffnet:{items}\n"
 
 #~ msgid "Get Order Information"
 #~ msgstr "Bestellinformationen abrufen"
