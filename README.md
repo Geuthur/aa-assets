@@ -92,7 +92,8 @@ if "eve_sde" in INSTALLED_APPS:
 ### 4. Migrate, load the SDE and collect static files
 
 ```shell
-python manage.py migrate
+python manage.py migrate eve_sde   # skip if already migrated
+python manage.py migrate assets
 python manage.py esde_load_sde   # once, skip if already loaded
 python manage.py collectstatic --noinput
 ```
@@ -161,7 +162,7 @@ All settings are optional and go into `local.py`.
 
 ```shell
 pip install -U git+https://github.com/Geuthur/aa-assets.git
-python manage.py migrate
+python manage.py migrate assets
 python manage.py collectstatic --noinput
 ```
 
