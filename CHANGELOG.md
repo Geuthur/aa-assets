@@ -38,6 +38,7 @@ Section Order:
 
 - Frontend: aa-geuthur-react 2.0.0
 - README: new layout with feature table, step-by-step installation, permission and settings tables with current defaults and an update guide
+- Package metadata: license classifier is GPLv3, matching `LICENSE` (was MIT)
 - Renamed permission tests to `tests/test_permissions.py`
 - Discord notifications moved to `assets/thirdparty/discord.py`, the module of the app template (adds `send_webhook_notification`); the embed colors live there instead of `constants.py`
 - Tests: the test extras include `allianceauth-discordbot`, `aa-discordnotify`, `discordproxy` and `dhooks-lite`, and the test settings the Discord service, so all Discord tests run instead of being skipped
