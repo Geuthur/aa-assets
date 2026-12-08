@@ -1,76 +1,70 @@
-# Assets module for AllianceAuth.<a name="aa-assets"></a>
+<div align="center">
 
-[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Geuthur/aa-assets/master.svg)](https://results.pre-commit.ci/latest/github/Geuthur/aa-assets/master)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+# 🏗️ AA Assets
+
+**Character and Corporation assets for [Alliance Auth](https://gitlab.com/allianceauth/allianceauth).**
+Browse your assets by location and let members order items from corporation hangars.
+
+[![Release](https://img.shields.io/github/v/release/Geuthur/aa-assets?label=release)](https://github.com/Geuthur/aa-assets/releases)
+[![Python](https://img.shields.io/badge/python-3.12%20%7C%203.13%20%7C%203.14-blue)](https://github.com/Geuthur/aa-assets/blob/master/pyproject.toml)
+[![License](https://img.shields.io/github/license/geuthur/aa-assets)](LICENSE)
+<br>
 [![Tests](https://github.com/Geuthur/aa-assets/actions/workflows/autotester.yml/badge.svg)](https://github.com/Geuthur/aa-assets/actions/workflows/autotester.yml)
 [![codecov](https://codecov.io/gh/Geuthur/aa-assets/graph/badge.svg?token=JumsRpUngc)](https://codecov.io/gh/Geuthur/aa-assets)
+[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Geuthur/aa-assets/master.svg)](https://results.pre-commit.ci/latest/github/Geuthur/aa-assets/master)
+[![Translation status](https://weblate.geuthur.de/widget/allianceauth/aa-assets/svg-badge.svg)](https://weblate.geuthur.de/engage/allianceauth/)
 
-[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W810Q5J4)
+[Features](#-features) · [Installation](#-installation) · [Permissions](#-permissions) · [Settings](#%EF%B8%8F-settings) · [Updating](#-updating) · [Translations](#-translations)
 
-Assets System with Ordering Feature
+</div>
 
-## -
+______________________________________________________________________
 
-- [AA Assets](#aa-assets)
-  - [Features](#features)
-  - [Upcoming](#upcoming)
-  - [Installation](#features)
-    - [Step 1 - Install the Package](#step1)
-    - [Step 2 - Configure Alliance Auth](#step2)
-    - [Step 3 - Add the Scheduled Tasks and Settings](#step3)
-    - [Step 4 - Migration to AA](#step4)
-      - [Step 4.1 - Preload EVE SDE Data](#step41)
-    - [Step 5 - Setting up Permissions](#step5)
-    - [Step 6 - (Optional) Setting up Compatibilies](#step6)
-  - [Highlights](#highlights)
-  - [Translations](#translations)
-  - [Contributing](#contributing)
+## ✨ Features
 
-## Features<a name="features"></a>
+|     | Area              | What you get                                                                                                                    |
+| :-: | :---------------- | :------------------------------------------------------------------------------------------------------------------------------ |
+| 👤  | **Character**     | Assets of every added character, grouped by location and location flag                                                          |
+| 🏢  | **Corporation**   | Assets of the corporation hangars (deliveries and divisions 1 to 7), added by a director                                        |
+| 📍  | **Locations**     | All locations with assets on one page; stations, structures and the container a location sits in are resolved from ESI          |
+| 🛒  | **Orders**        | Members order items from the assets they can see; managers complete, cancel or reopen the orders                                |
+| 🔔  | **Notifications** | Alliance Auth notification and, if the user has a Discord account, a Discord message when an order is created or changes status |
 
-- Asset System for Character & Corporation
-- Ordering System
+**Everywhere**
 
-## Upcoming<a name="upcoming"></a>
+- 🔄 Update status for every owner, section by section
+- 🧭 Administration page for superusers: queue the asset, location and parent location updates or clear the cached ETags
+- 🔕 Per-user setting to disable all notifications
+- 🌍 Translated into several languages via Weblate
 
-- Performance Updates
-- More Filter
-- Notifications
-- Status Updates
+## 📦 Installation
 
-## Installation<a name="installation"></a>
+> [!IMPORTANT]
+> **Requirements:** Alliance Auth **5.2** or newer, Python 3.12 to 3.14.
+> AA Assets uses [django-eveonline-sde](https://pypi.org/project/django-eveonline-sde/) for EVE static data; it is installed automatically.
 
-> [!NOTE]
-> AA Assets needs at least Alliance Auth v4.12.0
-> Please make sure to update your Alliance Auth before you install this APP
+### 1. Install the package
 
-### Step 1 - Install the Package<a name="step1"></a>
-
-Make sure you're in your virtual environment (venv) of your Alliance Auth then install the pakage.
+Activate the virtual environment of your Alliance Auth, then:
 
 ```shell
-pip install aa-assets
+# AA Assets is not published on PyPI, install it from GitHub
+pip install git+https://github.com/Geuthur/aa-assets.git
 ```
 
-### Step 2 - Configure Alliance Auth<a name="step2"></a>
-
-Configure your Alliance Auth settings (`local.py`) as follows:
+### 2. Add the apps to `local.py`
 
 ```python
-INSTALLED_APPS = [
-    # other apps
-    "eve_sde",  # only if it not already existing
+INSTALLED_APPS += [
+    "eve_sde",  # skip if already installed
     "assets",
-    # other apps?
 ]
 
-# This line is right below the `INSTALLED_APPS` list, if not already exist!
+# Required by eve_sde, skip if already present
 INSTALLED_APPS = ["modeltranslation"] + INSTALLED_APPS
 ```
 
-### Step 3 - Add the Scheduled Tasks<a name="step3"></a>
-
-To set up the Scheduled Tasks add following code to your `local.py`
+### 3. Add the scheduled tasks to `local.py`
 
 ```python
 if "assets" in INSTALLED_APPS:
@@ -86,23 +80,36 @@ if "assets" in INSTALLED_APPS:
         "task": "assets.tasks.update_all_parent_locations",
         "schedule": crontab(minute=0, hour=0, day_of_week=0),
     }
-```
 
-This also only need to be added if it is not already!
-
-```python
+# Skip if you already have it
 if "eve_sde" in INSTALLED_APPS:
-    # Run at 12:00 UTC each day
     CELERYBEAT_SCHEDULE["EVE SDE :: Check for SDE Updates"] = {
         "task": "eve_sde.tasks.check_for_sde_updates",
-        "schedule": crontab(minute="0", hour="12"),
+        "schedule": crontab(minute="0", hour="12"),  # daily 12:00 UTC
     }
 ```
 
-### Step 3.1 - (Optional) Add own Logger File
+### 4. Migrate, load the SDE and collect static files
 
-To set up the Logger add following code to your `local.py`
-Ensure that you have writing permission in logs folder.
+```shell
+python manage.py migrate eve_sde   # skip if already migrated
+python manage.py migrate assets
+python manage.py esde_load_sde   # once, skip if already loaded
+python manage.py collectstatic --noinput
+```
+
+### 5. Restart Alliance Auth
+
+Restart your supervisor services (or containers) so the workers pick up the new tasks.
+
+### 6. Give permissions and add characters
+
+Give your members `assets.basic_access` (see [Permissions](#-permissions)), then each user adds their characters with **Add Character** in the app menu. A director with `manage_corporation` adds the corporation with **Add Corporation**.
+
+<details>
+<summary><b>Optional: own log file</b></summary>
+
+Make sure Alliance Auth can write to the `log` folder.
 
 ```python
 LOGGING["handlers"]["assets_file"] = {
@@ -119,50 +126,58 @@ LOGGING["loggers"]["extensions.assets"] = {
 }
 ```
 
-### Step 4 - Migration to AA<a name="step4"></a>
+</details>
+
+## 🔐 Permissions
+
+> [!IMPORTANT]
+> `basic_access` is required to use the app. Users with a higher permission but without `basic_access` get no access to the API or the pages to add a corporation and to complete or reopen orders.
+
+> [!NOTE]
+> Superusers have the rights of `admin_access` and `manage_requests`.
+
+| Permission           | Who should get it | Grants                                                            |
+| :------------------- | :---------------- | :---------------------------------------------------------------- |
+| `basic_access`       | All members       | Use the app, see their own characters and create orders           |
+| `corporation_access` | Corp members      | See the assets of the corporation of their main character         |
+| `admin_access`       | Admins            | See all assets and owners                                         |
+| `manage_corporation` | Directors         | Add corporations (**Add Corporation**)                            |
+| `manage_requests`    | Order managers    | See and manage all orders, get a notification for every new order |
+
+## ⚙️ Settings
+
+All settings are optional and go into `local.py`.
+
+| Setting                       | Default                            | Description                                                                                                 |
+| :---------------------------- | :--------------------------------- | :---------------------------------------------------------------------------------------------------------- |
+| `ASSETS_APP_NAME`             | `"Assets"`                         | Name of the app in the menu                                                                                 |
+| `ASSETS_TASKS_TIME_LIMIT`     | `600`                              | Time in seconds after which a task times out                                                                |
+| `ASSETS_LOCATION_STALE_HOURS` | `168`                              | Hours after which an existing location (e.g. a structure) is updated again                                  |
+| `ASSETS_UPDATE_PERIOD`        | `60`                               | Minutes after which the assets of an owner are fetched from ESI again (default of the `assets` entry below) |
+| `ASSETS_STALE_TYPES`          | `{"assets": ASSETS_UPDATE_PERIOD}` | Minutes after which a section counts as stale, one entry per update section                                 |
+| `ASSETS_CACHE_KEY`            | `"ASSETS"`                         | Cache key prefix of the ESI ETags that **Clear all cached ETags** removes                                   |
+| `ASSETS_BULK_BATCH_SIZE`      | `500`                              | Database rows per batch                                                                                     |
+
+## 🔄 Updating
 
 ```shell
-python manage.py collectstatic
-python manage.py migrate
-
+pip install -U git+https://github.com/Geuthur/aa-assets.git
+python manage.py migrate assets
+python manage.py collectstatic --noinput
 ```
 
-### Step 4.1 - Preload EVE SDE Data<a name="step41">
+Then restart Alliance Auth. Check the [CHANGELOG](CHANGELOG.md) for breaking changes first.
 
-AA Ledger uses EVE SDE data to map IDs to names for EveTypes. You will need to preload some data from SDE once.
-
-```shell
-python manage.py esde_load_sde
-```
-
-### Step 5 - Setting up Permissions<a name="step5"></a>
-
-With the Following IDs you can set up the permissions for the Assets
-
-| ID                   | Description                       |                                                        |
-| :------------------- | :-------------------------------- | :----------------------------------------------------- |
-| `basic_access`       | Can access the Assets module      | All Members with the Permission can access the Assets. |
-| `corporation_access` | Can access own corporation assets | Can view Corporation Assets.                           |
-| `admin_access`       | Can access all assets.            | Has Full Access.                                       |
-| `manage_corporation` | Can add corporation assets        | Can Add Corporation Assets.                            |
-| `manage_requests`    | Can manage requests               | Get Notifications & Manage Requests                    |
-
-### Step 6 - (Optional) Setting up Compatibilies<a name="step6"></a>
-
-The Following Settings can be setting up in the `local.py`
-
-- ASSETS_APP_NAME: `"YOURNAME"` - Set the name of the APP
-- ASSETS_STALE_TYPES: `{"assets": 60}` - Minutes after which the assets of an owner are fetched from ESI again
-
-## Highlights<a name="highlights"></a>
-
-## Translations<a name="translations"></a>
+## 🌍 Translations
 
 [![Translations](https://weblate.geuthur.de/widget/allianceauth/aa-assets/multi-auto.svg)](https://weblate.geuthur.de/engage/allianceauth/)
 
-Help us translate this app into your language or improve existing translations. Join our team!"
+Help translate AA Assets into your language on [Weblate](https://weblate.geuthur.de/engage/allianceauth/).
 
-## Contributing <a name="contributing"></a>
+## 🤝 Contributing
 
-You want to improve the project?
-Please ensure you read the [contribution guidelines](https://github.com/Geuthur/aa-assets/blob/master/CONTRIBUTING.md)
+Bug reports and ideas are welcome in the [issues](https://github.com/Geuthur/aa-assets/issues). Before a pull request, please read the [contribution guidelines](CONTRIBUTING.md).
+
+If you like the app, you can support it here:
+
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W810Q5J4)
