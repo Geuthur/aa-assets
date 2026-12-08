@@ -36,6 +36,7 @@ Section Order:
 
 ### Changed
 
+- Requires Alliance Auth 5.5 or newer and django-eveonline-sde 2.0 or newer
 - Frontend: aa-geuthur-react 2.0.0
 - README: new layout with feature table, step-by-step installation, permission and settings tables with current defaults and an update guide
 - Package metadata: license classifier is GPLv3, matching `LICENSE` (was MIT)
