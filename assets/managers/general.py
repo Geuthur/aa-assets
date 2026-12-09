@@ -4,10 +4,10 @@
 from typing import Generic, TypeVar
 
 # Django
-from django.contrib.auth.models import User
 from django.db import models
 
 # Alliance Auth
+from allianceauth.authentication.models import User
 from allianceauth.eveonline.models import EveCharacter
 
 # AA Assets

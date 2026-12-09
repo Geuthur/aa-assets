@@ -38,6 +38,7 @@ Section Order:
 
 - Requires Alliance Auth 5.5 or newer and django-eveonline-sde 2.0 or newer
 - Frontend: aa-geuthur-react 2.0.0
+- `User` is imported from `allianceauth.authentication.models` instead of Django
 - README: new layout with feature table, step-by-step installation, permission and settings tables with current defaults and an update guide
 - Package metadata: license classifier is GPLv3, matching `LICENSE` (was MIT)
 - Renamed permission tests to `tests/test_permissions.py`
