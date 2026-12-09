@@ -28,21 +28,18 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [0.4.0] - 2026-12-09
+
 ### Added
 
 - Test: the English translation template must not contain `_plural` keys or a plain key next to its `_one`/`_other` forms (Weblate reports them as duplicate strings)
 
 ### Fixed
 
-- [FIX] Log entries show the calling module again (e.g. `assets.tasks:45`) instead of `assets.providers` for every message: `AppLogger` names each entry after the module it comes from
-
-## [0.4.0] - 2026-12-09
-
-### Fixed
-
 - Security (dev only): `i18next-scanner` uses the app's i18next through `overrides` instead of its bundled i18next 23 (GHSA-6jcc-5g8w-32mx); new plural keys get `_one`/`_other` instead of `_plural`; minimatch 11.0.10 (GHSA-3924-r96c-gp9w)
 - Order notifications no longer call `format_html()` without arguments (deprecated in Django 5.0, `TypeError` since Django 6.0); the plain text message is passed as is
 - Migrations depend on `eveonline.0019_v5squash` and `authentication.0025_v5squash` instead of older migrations that Alliance Auth 6 no longer ships
+- Log entries show the calling module again (e.g. `assets.tasks:45`) instead of `assets.providers` for every message: `AppLogger` names each entry after the module it comes from
 
 ### Changed
 
