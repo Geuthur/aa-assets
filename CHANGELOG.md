@@ -28,31 +28,27 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [0.4.0] - 2026-12-09
+
 ### Fixed
 
 - Security (dev only): `i18next-scanner` uses the app's i18next through `overrides` instead of its bundled i18next 23 (GHSA-6jcc-5g8w-32mx); new plural keys get `_one`/`_other` instead of `_plural`; minimatch 11.0.10 (GHSA-3924-r96c-gp9w)
 - Order notifications no longer call `format_html()` without arguments (deprecated in Django 5.0, `TypeError` since Django 6.0); the plain text message is passed as is
-- [FIX] Migrations depend on `eveonline.0019_v5squash` and `authentication.0025_v5squash` instead of older migrations that Alliance Auth 6 no longer ships
+- Migrations depend on `eveonline.0019_v5squash` and `authentication.0025_v5squash` instead of older migrations that Alliance Auth 6 no longer ships
 
 ### Changed
 
-- Requires Alliance Auth 5.5 or newer and django-eveonline-sde 2.0 or newer
+- Requires Alliance Auth 5.5 or newer, django-eveonline-sde 2.0 or newer and Python 3.12 or newer
 - Frontend: aa-geuthur-react 2.0.0
 - `User` is imported from `allianceauth.authentication.models` instead of Django
 - README: new layout with feature table, step-by-step installation, permission and settings tables with current defaults and an update guide
 - Package metadata: license classifier is GPLv3, matching `LICENSE` (was MIT)
-- Renamed permission tests to `tests/test_permissions.py`
 - Discord notifications moved to `assets/thirdparty/discord.py`, the module of the app template (adds `send_webhook_notification`); the embed colors live there instead of `constants.py`
-- Tests: the test extras include `allianceauth-discordbot`, `aa-discordnotify`, `discordproxy` and `dhooks-lite`, and the test settings the Discord service, so all Discord tests run instead of being skipped
+- Tests: renamed permission tests to `tests/test_permissions.py`; the test extras include `allianceauth-discordbot`, `aa-discordnotify`, `discordproxy` and `dhooks-lite`, and the test settings the Discord service, so all Discord tests run instead of being skipped
 - Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" test against Alliance Auth 6 / Django 6
 - CI: non-blocking job "AA Migration" upgrades a MariaDB database from Alliance Auth 5 to Alliance Auth 6 and checks that the data is kept (`.github/scripts/aa6-migration-check.sh`, app-specific `aa6_migration_check.py`)
-
-### Changed
-
 - CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed (the app is not published on PyPI)
-- CI: Python tests run on 3.12 to 3.14 (3.10 and 3.11 dropped) and also against MySQL 9.7
-- Requires Python 3.12 or newer
-- pre-commit targets Python 3.12 (pyupgrade, black, blacken-docs, pylint), `tox.ini` no longer lists Python 3.11
+- CI: Python tests run on 3.12 to 3.14 (3.10 and 3.11 dropped) and also against MySQL 9.7; pre-commit targets Python 3.12 and `tox.ini` no longer lists Python 3.11
 
 ## [0.3.0] - 2026-11-28
 
@@ -169,3 +165,7 @@ python manage.py esde_load_sde
 ```
 
 Restart your Auth via `supervisor` after running these commands
+
+[0.3.0]: https://github.com/Geuthur/aa-assets/releases/tag/v0.3.0 "v0.3.0"
+[0.4.0]: https://github.com/Geuthur/aa-assets/compare/v0.3.0...v0.4.0 "v0.4.0"
+[in development]: https://github.com/Geuthur/aa-assets/compare/v0.4.0...HEAD "In Development"

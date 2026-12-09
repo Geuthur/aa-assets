@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Assets\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-assets/\n"
-"POT-Creation-Date: 2026-11-28 00:03+0100\n"
+"POT-Creation-Date: 2026-12-09 13:34+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -95,26 +95,26 @@ msgstr ""
 msgid "Queued Update All Parent Locations"
 msgstr ""
 
-#: assets/helpers/orders.py:39
+#: assets/helpers/orders.py:41
 msgid "You are on cooldown. Please wait 60 seconds before trying again."
 msgstr ""
 
-#: assets/helpers/orders.py:126
+#: assets/helpers/orders.py:128
 #, python-brace-format
 msgid "The request for Order {user_request_pk} from {user_request_requesting_user} has been closed as cancelled."
 msgstr ""
 
-#: assets/helpers/orders.py:134
+#: assets/helpers/orders.py:136
 #, python-brace-format
 msgid "The request for Order {user_request_pk} from {user_request_requesting_user} has been closed as completed."
 msgstr ""
 
-#: assets/helpers/orders.py:142
+#: assets/helpers/orders.py:144
 #, python-brace-format
 msgid "The request for Order {user_request_pk} from {user_request_requesting_user} has been reopened."
 msgstr ""
 
-#: assets/helpers/orders.py:174
+#: assets/helpers/orders.py:176
 #, python-brace-format
 msgid "The request for Order {user_request_pk} from {user_request_requesting_user} has failed."
 msgstr ""
@@ -651,42 +651,42 @@ msgstr ""
 msgid "Assets"
 msgstr ""
 
-#: assets/models/request.py:155
+#: assets/models/request.py:154
 #, python-brace-format
 msgid "{requesting_user} has Requested a Order"
 msgstr ""
 
-#: assets/models/request.py:158
+#: assets/models/request.py:157
 #, python-brace-format
 msgid "{requesting_user} has requested the following items:{items}\n"
 msgstr ""
 
-#: assets/models/request.py:175
+#: assets/models/request.py:174
 #, python-brace-format
 msgid "{approver} has completed the Order for {requestor} ID: {request_id}."
 msgstr ""
 
-#: assets/models/request.py:181
+#: assets/models/request.py:180
 #, python-brace-format
 msgid "{approver} has completed the following items:{items}\n"
 msgstr ""
 
-#: assets/models/request.py:205
+#: assets/models/request.py:204
 #, python-brace-format
 msgid "{canceler} has canceled the Order for {requestor} ID: {request_id}."
 msgstr ""
 
-#: assets/models/request.py:211
+#: assets/models/request.py:210
 #, python-brace-format
 msgid "{canceler} has canceled the following items:{items}\n"
 msgstr ""
 
-#: assets/models/request.py:228
+#: assets/models/request.py:227
 #, python-brace-format
 msgid "{user} has reopened the Order for {requestor} ID: {request_id}."
 msgstr ""
 
-#: assets/models/request.py:234
+#: assets/models/request.py:233
 #, python-brace-format
 msgid "{user} has reopened the following items:{items}\n"
 msgstr ""
