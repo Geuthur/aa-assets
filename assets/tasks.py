@@ -10,8 +10,8 @@ from celery import Task, shared_task
 from django.utils import timezone
 
 # Alliance Auth
-from allianceauth.eveonline.models import Token
 from allianceauth.services.tasks import QueueOnce
+from esi.errors import TokenError
 from esi.exceptions import HTTPNotModified
 
 # Alliance Auth (External Libs)
@@ -184,41 +184,34 @@ def update_all_parent_locations(self: Task, force_refresh=False):
 
     count = 0
     for owner in owners:
-        owner_id = owner.character.character.character_id
+        if not owner.character or not owner.character.character:
+            logger.warning(
+                "%s: No character set, skipping parent location update.", owner
+            )
+            continue
+        owner_id = owner.eve_character_strict.character_id
+        try:
+            token = owner.valid_token(owner.get_esi_scopes())
+        except TokenError as exc:
+            logger.warning("%s, skipping parent location update.", exc)
+            continue
         try:
             with retry_task_on_esi_error(self):
                 if owner.corporation is None:
-                    req_scopes = [
-                        "esi-universe.read_structures.v1",
-                        "esi-assets.read_assets.v1",
-                    ]
-                    token = Token.get_token(owner_id, req_scopes)
                     assets_esi = esi.client.Assets.GetCharactersCharacterIdAssets(
-                        character_id=owner.character.character.character_id,
+                        character_id=owner_id,
                         token=token,
                     )
-                    assets, response = assets_esi.results(
-                        return_response=True,
-                        force_refresh=force_refresh,
-                    )
-                    logger.debug("Response Status: %s", response.status_code)
                 else:
-                    req_scopes = [
-                        "esi-universe.read_structures.v1",
-                        "esi-assets.read_corporation_assets.v1",
-                    ]
-                    token = Token.get_token(owner_id, req_scopes)
-
                     assets_esi = esi.client.Assets.GetCorporationsCorporationIdAssets(
                         corporation_id=owner.corporation.corporation_id,
                         token=token,
                     )
-
-                    assets, response = assets_esi.results(
-                        return_response=True,
-                        force_refresh=force_refresh,
-                    )
-                    logger.debug("Response Status: %s", response.status_code)
+                assets, response = assets_esi.results(
+                    return_response=True,
+                    force_refresh=force_refresh,
+                )
+                logger.debug("Response Status: %s", response.status_code)
         except HTTPNotModified:
             logger.debug("No Updates for: %s", owner.name)
             continue
