@@ -31,6 +31,7 @@ Section Order:
 ### Fixed
 
 - [FIX] Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
+- [FIX] Parent location update skips owners without character or valid token with a warning instead of aborting for all owners (`ValueError: No security requirement satisfied`)
 
 ## [0.4.0] - 2026-12-09
 

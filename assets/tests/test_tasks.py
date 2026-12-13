@@ -17,6 +17,7 @@ from django.test import override_settings
 from django.utils import timezone
 
 # Alliance Auth
+from allianceauth.eveonline.models import Token
 from esi.exceptions import ESIErrorLimitException, HTTPServerError
 
 # AA Assets
@@ -359,6 +360,47 @@ class TestUpdateAllParentLocations(EsiTaskTestCase):
 
         # Expected Result
         self._assert_retried(mock_retry, ESIErrorLimitException, 30)
+
+
+@override_settings(
+    CELERY_ALWAYS_EAGER=True,
+    CELERY_EAGER_PROPAGATES_EXCEPTIONS=True,
+    DISABLE_DAILY_DOWNTIME_CHECK=True,
+)
+class TestUpdateAllParentLocationsSkipsOwner(EsiTaskTestCase):
+    """Owners without character or valid token are skipped without ESI call."""
+
+    def setUp(self):
+        super().setUp()
+        Owner.objects.exclude(pk=self.owner.pk).update(is_active=False)
+
+    @pook.on
+    @patch.object(tasks, "logger")
+    def test_should_skip_owner_without_character(self, mock_logger):
+        # Test Data
+        Owner.objects.filter(pk=self.owner.pk).update(character=None)
+
+        # Test Action
+        tasks.update_all_parent_locations(force_refresh=True)
+
+        # Expected Result
+        mock_logger.warning.assert_called_once()
+        self.assertIn("No character set", mock_logger.warning.call_args.args[0])
+
+    @pook.on
+    @patch.object(tasks, "logger")
+    def test_should_skip_owner_without_valid_token(self, mock_logger):
+        # Test Data
+        # Clear the scopes: deleting the token would also delete the ownership
+        for token in Token.objects.filter(character_id=self.character.character_id):
+            token.scopes.clear()
+
+        # Test Action
+        tasks.update_all_parent_locations(force_refresh=True)
+
+        # Expected Result
+        mock_logger.warning.assert_called_once()
+        self.assertIn("No valid token found", str(mock_logger.warning.call_args))
 
 
 @override_settings(
