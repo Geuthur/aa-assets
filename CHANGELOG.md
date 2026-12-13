@@ -28,10 +28,12 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [0.4.1] - 2026-12-13
+
 ### Fixed
 
-- [FIX] Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
-- [FIX] Parent location update skips owners without character or valid token with a warning instead of aborting for all owners (`ValueError: No security requirement satisfied`)
+- Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
+- Parent location update skips owners without character or valid token with a warning instead of aborting for all owners (`ValueError: No security requirement satisfied`)
 
 ## [0.4.0] - 2026-12-09
 
@@ -178,4 +180,5 @@ Restart your Auth via `supervisor` after running these commands
 
 [0.3.0]: https://github.com/Geuthur/aa-assets/releases/tag/v0.3.0 "v0.3.0"
 [0.4.0]: https://github.com/Geuthur/aa-assets/compare/v0.3.0...v0.4.0 "v0.4.0"
-[in development]: https://github.com/Geuthur/aa-assets/compare/v0.4.0...HEAD "In Development"
+[0.4.1]: https://github.com/Geuthur/aa-assets/compare/v0.4.0...v0.4.1 "v0.4.1"
+[in development]: https://github.com/Geuthur/aa-assets/compare/v0.4.1...HEAD "In Development"
