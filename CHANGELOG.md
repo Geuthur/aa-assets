@@ -28,6 +28,12 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [0.5.0] - 2026-12-20
+
+### Changed
+
+- Frontend: aa-geuthur-react 2.0.1, the language files are revalidated on every page load, so new translations show up without a hard reload
+
 ## [0.4.1] - 2026-12-13
 
 ### Fixed
@@ -181,4 +187,5 @@ Restart your Auth via `supervisor` after running these commands
 [0.3.0]: https://github.com/Geuthur/aa-assets/releases/tag/v0.3.0 "v0.3.0"
 [0.4.0]: https://github.com/Geuthur/aa-assets/compare/v0.3.0...v0.4.0 "v0.4.0"
 [0.4.1]: https://github.com/Geuthur/aa-assets/compare/v0.4.0...v0.4.1 "v0.4.1"
-[in development]: https://github.com/Geuthur/aa-assets/compare/v0.4.1...HEAD "In Development"
+[0.5.0]: https://github.com/Geuthur/aa-assets/compare/v0.4.1...v0.5.0 "v0.5.0"
+[in development]: https://github.com/Geuthur/aa-assets/compare/v0.5.0...HEAD "In Development"

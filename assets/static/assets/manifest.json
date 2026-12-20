@@ -22,8 +22,8 @@
       "_@bootstrap-libs-Bev0Ulnd.js"
     ]
   },
-  "_@vendor-Bj9S4oiu.js": {
-    "file": "react/js/@vendor-Bj9S4oiu.js",
+  "_@vendor-D0C1B3dH.js": {
+    "file": "react/js/@vendor-D0C1B3dH.js",
     "name": "@vendor",
     "imports": [
       "_rolldown-runtime-Dl_DZoUm.js",
@@ -37,14 +37,14 @@
     "name": "rolldown-runtime"
   },
   "index.html": {
-    "file": "react/js/index-DiVsRsBH.js",
+    "file": "react/js/index-C9og3A9c.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "imports": [
       "_rolldown-runtime-Dl_DZoUm.js",
       "_@bootstrap-libs-Bev0Ulnd.js",
-      "_@vendor-Bj9S4oiu.js",
+      "_@vendor-D0C1B3dH.js",
       "_@react-libs-C_H4iiBN.js",
       "_@lang-libs-BJksrF6S.js"
     ],
