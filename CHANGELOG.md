@@ -28,6 +28,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [0.6.0] - 2026-12-20
+
 ### Changed
 
 - Frontend: aa-geuthur-react 2.1.0, more contrast for small texts, tables can be sorted with the keyboard, button styles come from the package
@@ -192,4 +194,5 @@ Restart your Auth via `supervisor` after running these commands
 [0.4.0]: https://github.com/Geuthur/aa-assets/compare/v0.3.0...v0.4.0 "v0.4.0"
 [0.4.1]: https://github.com/Geuthur/aa-assets/compare/v0.4.0...v0.4.1 "v0.4.1"
 [0.5.0]: https://github.com/Geuthur/aa-assets/compare/v0.4.1...v0.5.0 "v0.5.0"
-[in development]: https://github.com/Geuthur/aa-assets/compare/v0.5.0...HEAD "In Development"
+[0.6.0]: https://github.com/Geuthur/aa-assets/compare/v0.5.0...v0.6.0 "v0.6.0"
+[in development]: https://github.com/Geuthur/aa-assets/compare/v0.6.0...HEAD "In Development"
