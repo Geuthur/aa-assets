@@ -1,5 +1,7 @@
 # Third Party
 import factory
+
+# Alliance Auth (External Libs)
 from evesde_factory.allianceauth import EveCharacterFactory, UserFactory
 from evesde_factory.utils import add_character_to_user
 

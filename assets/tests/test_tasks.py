@@ -8,8 +8,6 @@ from unittest.mock import MagicMock, patch
 import pook
 from aiopenapi3 import RequestError
 from celery.exceptions import Retry
-from evesde_factory.allianceauth import EveCorporationInfoFactory
-from evesde_factory.eve_sde import ItemTypeFactory, NPCStationFactory
 
 # Django
 from django.core.cache import cache
@@ -19,6 +17,10 @@ from django.utils import timezone
 # Alliance Auth
 from allianceauth.eveonline.models import Token
 from esi.exceptions import ESIErrorLimitException, HTTPServerError
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCorporationInfoFactory
+from evesde_factory.eve_sde import ItemTypeFactory, NPCStationFactory
 
 # AA Assets
 from assets import tasks

@@ -1,10 +1,10 @@
 """Tests for the access methods of the Owner manager."""
 
-# Third Party
-from evesde_factory.allianceauth import UserFactory
-
 # Django
 from django.test import TestCase
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import UserFactory
 
 # AA Assets
 from assets.models import Owner

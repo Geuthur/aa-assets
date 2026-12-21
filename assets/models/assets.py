@@ -59,11 +59,13 @@ class Assets(models.Model):
         HIDDEN_MODIFIERS = "HiddenModifiers", _("Hidden Modifiers")
         IMPLANT = "Implant", _("Implant")
         IMPOUNDED = "Impounded", _("Impounded")
-        JUNKYARD_REPROCESSED = "JunkyardReprocessed", _(
-            "This item was put into a junkyard through reprocessing."
+        JUNKYARD_REPROCESSED = (
+            "JunkyardReprocessed",
+            _("This item was put into a junkyard through reprocessing."),
         )
-        JUNKYARD_TRASHED = "JunkyardTrashed", _(
-            "This item was put into a junkyard through being trashed by its owner."
+        JUNKYARD_TRASHED = (
+            "JunkyardTrashed",
+            _("This item was put into a junkyard through being trashed by its owner."),
         )
         LO_SLOT_0 = "LoSlot0", _("Low power slot 1")
         LO_SLOT_1 = "LoSlot1", _("Low power slot 2")
@@ -110,37 +112,45 @@ class Assets(models.Model):
         SKILL = "Skill", _("Skill")
         SKILL_IN_TRAINING = "SkillInTraining", _("Skill In Training")
         SPECIALIZED_AMMO_HOLD = "SpecializedAmmoHold", _("Specialized Ammo Hold")
-        SPECIALIZED_COMMAND_CENTER_HOLD = "SpecializedCommandCenterHold", _(
-            "Specialized Command Center Hold"
+        SPECIALIZED_COMMAND_CENTER_HOLD = (
+            "SpecializedCommandCenterHold",
+            _("Specialized Command Center Hold"),
         )
         SPECIALIZED_FUEL_BAY = "SpecializedFuelBay", _("Specialized Fuel Bay")
         SPECIALIZED_GAS_HOLD = "SpecializedGasHold", _("Specialized Gas Hold")
-        SPECIALIZED_INDUSTRIAL_SHIP_HOLD = "SpecializedIndustrialShipHold", _(
-            "Specialized Industrial Ship Hold"
+        SPECIALIZED_INDUSTRIAL_SHIP_HOLD = (
+            "SpecializedIndustrialShipHold",
+            _("Specialized Industrial Ship Hold"),
         )
-        SPECIALIZED_LARGE_SHIP_HOLD = "SpecializedLargeShipHold", _(
-            "Specialized Large Ship Hold"
+        SPECIALIZED_LARGE_SHIP_HOLD = (
+            "SpecializedLargeShipHold",
+            _("Specialized Large Ship Hold"),
         )
-        SPECIALIZED_MATERIAL_BAY = "SpecializedMaterialBay", _(
-            "Specialized Material Bay"
+        SPECIALIZED_MATERIAL_BAY = (
+            "SpecializedMaterialBay",
+            _("Specialized Material Bay"),
         )
-        SPECIALIZED_MEDIUM_SHIP_HOLD = "SpecializedMediumShipHold", _(
-            "Specialized Medium Ship Hold"
+        SPECIALIZED_MEDIUM_SHIP_HOLD = (
+            "SpecializedMediumShipHold",
+            _("Specialized Medium Ship Hold"),
         )
-        SPECIALIZED_MINERAL_HOLD = "SpecializedMineralHold", _(
-            "Specialized Mineral Hold"
+        SPECIALIZED_MINERAL_HOLD = (
+            "SpecializedMineralHold",
+            _("Specialized Mineral Hold"),
         )
         SPECIALIZED_ORE_HOLD = "SpecializedOreHold", _("Specialized Ore Hold")
         SPECIALIZED_PLANETARY_COMMODITIES_HOLD = (
             "SpecializedPlanetaryCommoditiesHold",
             _("Specialized Planetary Commodities Hold"),
         )
-        SPECIALIZED_SALVAGE_HOLD = "SpecializedSalvageHold", _(
-            "Specialized Salvage Hold"
+        SPECIALIZED_SALVAGE_HOLD = (
+            "SpecializedSalvageHold",
+            _("Specialized Salvage Hold"),
         )
         SPECIALIZED_SHIP_HOLD = "SpecializedShipHold", _("Specialized Ship Hold")
-        SPECIALIZED_SMALL_SHIP_HOLD = "SpecializedSmallShipHold", _(
-            "Specialized Small Ship Hold"
+        SPECIALIZED_SMALL_SHIP_HOLD = (
+            "SpecializedSmallShipHold",
+            _("Specialized Small Ship Hold"),
         )
         STRUCTURE_ACTIVE = "StructureActive", _("Structure Active")
         STRUCTURE_FUEL = "StructureFuel", _("Structure Fuel")

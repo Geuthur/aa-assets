@@ -277,14 +277,14 @@ def update_parent_location(
 def clear_all_etags():
     logger.debug("Clearing all etags")
     try:
-        # Third Party
         # pylint: disable=import-outside-toplevel
+        # Third Party
         from django_redis import get_redis_connection
 
         _client = get_redis_connection("default")
     except (NotImplementedError, ModuleNotFoundError):
-        # Django
         # pylint: disable=import-outside-toplevel
+        # Django
         from django.core.cache import caches
 
         default_cache = caches["default"]

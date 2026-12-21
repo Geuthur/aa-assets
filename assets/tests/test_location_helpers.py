@@ -5,10 +5,12 @@ from http import HTTPStatus
 
 # Third Party
 import pook
-from evesde_factory.eve_sde import NPCStationFactory, SolarSystemFactory
 
 # Django
 from django.core.cache import cache
+
+# Alliance Auth (External Libs)
+from evesde_factory.eve_sde import NPCStationFactory, SolarSystemFactory
 
 # AA Assets
 from assets.models import Location

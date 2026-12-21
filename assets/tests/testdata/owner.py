@@ -4,11 +4,12 @@
 import factory
 import factory.fuzzy
 
-# AA EVE SDE Factory
-from evesde_factory.allianceauth import BaseMetaFactory
-
 # Django
 from django.utils import timezone
+
+# Alliance Auth (External Libs)
+# AA EVE SDE Factory
+from evesde_factory.allianceauth import BaseMetaFactory
 
 # AA Assets
 from assets.models.helpers.update_manager import OwnerUpdateSection

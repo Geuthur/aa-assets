@@ -5,10 +5,10 @@ from http import HTTPStatus
 
 # Third Party
 import pook
-from evesde_factory.eve_sde import NPCStationFactory
 
 # Alliance Auth (External Libs)
 from eve_sde.models.map import NPCStation
+from evesde_factory.eve_sde import NPCStationFactory
 
 # AA Assets
 from assets.models import EveEntity, Location
