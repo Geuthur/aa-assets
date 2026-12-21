@@ -3,7 +3,7 @@
 # Standard Library
 from unittest.mock import patch
 
-# Third Party
+# Alliance Auth (External Libs)
 from evesde_factory.allianceauth import EveCorporationInfoFactory
 
 # AA Assets

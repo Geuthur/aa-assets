@@ -1,10 +1,10 @@
 """Tests for the access rules of all querysets and managers, one test per rule."""
 
-# Third Party
-from evesde_factory.allianceauth import EveCharacterFactory, UserFactory
-
 # Alliance Auth
 from allianceauth.eveonline.models import EveCharacter, EveCorporationInfo
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory, UserFactory
 
 # AA Assets
 from assets.models import Assets, EveEntity, Location, Owner, Request

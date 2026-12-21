@@ -1,7 +1,7 @@
 """Owners, assets and orders for the order tests."""
 
 # AA EVE SDE Factory
-# Third Party
+# Alliance Auth (External Libs)
 from evesde_factory.eve_sde import ItemTypeFactory
 
 # AA Assets
