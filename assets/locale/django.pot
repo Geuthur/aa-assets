@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AA Assets\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/allianceauth/aa-assets/\n"
-"POT-Creation-Date: 2026-12-20 17:40+0100\n"
+"POT-Creation-Date: 2026-12-27 19:11+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -283,311 +283,311 @@ msgstr ""
 msgid "Impounded"
 msgstr ""
 
-#: assets/models/assets.py:63
+#: assets/models/assets.py:64
 msgid "This item was put into a junkyard through reprocessing."
 msgstr ""
 
-#: assets/models/assets.py:66
+#: assets/models/assets.py:68
 msgid "This item was put into a junkyard through being trashed by its owner."
 msgstr ""
 
-#: assets/models/assets.py:68
+#: assets/models/assets.py:70
 msgid "Low power slot 1"
 msgstr ""
 
-#: assets/models/assets.py:69
+#: assets/models/assets.py:71
 msgid "Low power slot 2"
 msgstr ""
 
-#: assets/models/assets.py:70
+#: assets/models/assets.py:72
 msgid "Low power slot 3"
 msgstr ""
 
-#: assets/models/assets.py:71
+#: assets/models/assets.py:73
 msgid "Low power slot 4"
 msgstr ""
 
-#: assets/models/assets.py:72
+#: assets/models/assets.py:74
 msgid "Low power slot 5"
 msgstr ""
 
-#: assets/models/assets.py:73
+#: assets/models/assets.py:75
 msgid "Low power slot 6"
 msgstr ""
 
-#: assets/models/assets.py:74
+#: assets/models/assets.py:76
 msgid "Low power slot 7"
 msgstr ""
 
-#: assets/models/assets.py:75
+#: assets/models/assets.py:77
 msgid "Low power slot 8"
 msgstr ""
 
-#: assets/models/assets.py:76
+#: assets/models/assets.py:78
 msgid "Locked item, can not be moved unless unlocked"
 msgstr ""
 
-#: assets/models/assets.py:77
+#: assets/models/assets.py:79
 msgid "Medium power slot 1"
 msgstr ""
 
-#: assets/models/assets.py:78
+#: assets/models/assets.py:80
 msgid "Medium power slot 2"
 msgstr ""
 
-#: assets/models/assets.py:79
+#: assets/models/assets.py:81
 msgid "Medium power slot 3"
 msgstr ""
 
-#: assets/models/assets.py:80
+#: assets/models/assets.py:82
 msgid "Medium power slot 4"
 msgstr ""
 
-#: assets/models/assets.py:81
+#: assets/models/assets.py:83
 msgid "Medium power slot 5"
 msgstr ""
 
-#: assets/models/assets.py:82
+#: assets/models/assets.py:84
 msgid "Medium power slot 6"
 msgstr ""
 
-#: assets/models/assets.py:83
+#: assets/models/assets.py:85
 msgid "Medium power slot 7"
 msgstr ""
 
-#: assets/models/assets.py:84
+#: assets/models/assets.py:86
 msgid "Medium power slot 8"
 msgstr ""
 
-#: assets/models/assets.py:85
+#: assets/models/assets.py:87
 msgid "Office Folder"
 msgstr ""
 
-#: assets/models/assets.py:86
+#: assets/models/assets.py:88
 msgid "Pilot"
 msgstr ""
 
-#: assets/models/assets.py:87
+#: assets/models/assets.py:89
 msgid "Planet Surface"
 msgstr ""
 
-#: assets/models/assets.py:88
+#: assets/models/assets.py:90
 msgid "Quafe Bay"
 msgstr ""
 
-#: assets/models/assets.py:89
+#: assets/models/assets.py:91
 msgid "Quantum Core Room"
 msgstr ""
 
-#: assets/models/assets.py:90
+#: assets/models/assets.py:92
 msgid "Reward"
 msgstr ""
 
-#: assets/models/assets.py:91
+#: assets/models/assets.py:93
 msgid "Rig power slot 1"
 msgstr ""
 
-#: assets/models/assets.py:92
+#: assets/models/assets.py:94
 msgid "Rig power slot 2"
 msgstr ""
 
-#: assets/models/assets.py:93
+#: assets/models/assets.py:95
 msgid "Rig power slot 3"
 msgstr ""
 
-#: assets/models/assets.py:94
+#: assets/models/assets.py:96
 msgid "Rig power slot 4"
 msgstr ""
 
-#: assets/models/assets.py:95
+#: assets/models/assets.py:97
 msgid "Rig power slot 5"
 msgstr ""
 
-#: assets/models/assets.py:96
+#: assets/models/assets.py:98
 msgid "Rig power slot 6"
 msgstr ""
 
-#: assets/models/assets.py:97
+#: assets/models/assets.py:99
 msgid "Rig power slot 7"
 msgstr ""
 
-#: assets/models/assets.py:98
+#: assets/models/assets.py:100
 msgid "Rig power slot 8"
 msgstr ""
 
-#: assets/models/assets.py:99
+#: assets/models/assets.py:101
 msgid "Secondary Storage"
 msgstr ""
 
-#: assets/models/assets.py:100
+#: assets/models/assets.py:102
 msgid "Service Slot 0"
 msgstr ""
 
-#: assets/models/assets.py:101
+#: assets/models/assets.py:103
 msgid "Service Slot 1"
 msgstr ""
 
-#: assets/models/assets.py:102
+#: assets/models/assets.py:104
 msgid "Service Slot 2"
 msgstr ""
 
-#: assets/models/assets.py:103
+#: assets/models/assets.py:105
 msgid "Service Slot 3"
 msgstr ""
 
-#: assets/models/assets.py:104
+#: assets/models/assets.py:106
 msgid "Service Slot 4"
 msgstr ""
 
-#: assets/models/assets.py:105
+#: assets/models/assets.py:107
 msgid "Service Slot 5"
 msgstr ""
 
-#: assets/models/assets.py:106
+#: assets/models/assets.py:108
 msgid "Service Slot 6"
 msgstr ""
 
-#: assets/models/assets.py:107
+#: assets/models/assets.py:109
 msgid "Service Slot 7"
 msgstr ""
 
-#: assets/models/assets.py:108
+#: assets/models/assets.py:110
 msgid "Ship Hangar"
 msgstr ""
 
-#: assets/models/assets.py:109
+#: assets/models/assets.py:111
 msgid "Ship Offline"
 msgstr ""
 
-#: assets/models/assets.py:110
+#: assets/models/assets.py:112
 msgid "Skill"
 msgstr ""
 
-#: assets/models/assets.py:111
+#: assets/models/assets.py:113
 msgid "Skill In Training"
 msgstr ""
 
-#: assets/models/assets.py:112
+#: assets/models/assets.py:114
 msgid "Specialized Ammo Hold"
 msgstr ""
 
-#: assets/models/assets.py:114
+#: assets/models/assets.py:117
 msgid "Specialized Command Center Hold"
 msgstr ""
 
-#: assets/models/assets.py:116
+#: assets/models/assets.py:119
 msgid "Specialized Fuel Bay"
 msgstr ""
 
-#: assets/models/assets.py:117
+#: assets/models/assets.py:120
 msgid "Specialized Gas Hold"
 msgstr ""
 
-#: assets/models/assets.py:119
+#: assets/models/assets.py:123
 msgid "Specialized Industrial Ship Hold"
 msgstr ""
 
-#: assets/models/assets.py:122
+#: assets/models/assets.py:127
 msgid "Specialized Large Ship Hold"
 msgstr ""
 
-#: assets/models/assets.py:125
+#: assets/models/assets.py:131
 msgid "Specialized Material Bay"
 msgstr ""
 
-#: assets/models/assets.py:128
+#: assets/models/assets.py:135
 msgid "Specialized Medium Ship Hold"
 msgstr ""
 
-#: assets/models/assets.py:131
+#: assets/models/assets.py:139
 msgid "Specialized Mineral Hold"
 msgstr ""
 
-#: assets/models/assets.py:133
+#: assets/models/assets.py:141
 msgid "Specialized Ore Hold"
 msgstr ""
 
-#: assets/models/assets.py:136
+#: assets/models/assets.py:144
 msgid "Specialized Planetary Commodities Hold"
 msgstr ""
 
-#: assets/models/assets.py:139
+#: assets/models/assets.py:148
 msgid "Specialized Salvage Hold"
 msgstr ""
 
-#: assets/models/assets.py:141
+#: assets/models/assets.py:150
 msgid "Specialized Ship Hold"
 msgstr ""
 
-#: assets/models/assets.py:143
+#: assets/models/assets.py:153
 msgid "Specialized Small Ship Hold"
 msgstr ""
 
-#: assets/models/assets.py:145
+#: assets/models/assets.py:155
 msgid "Structure Active"
 msgstr ""
 
-#: assets/models/assets.py:146
+#: assets/models/assets.py:156
 msgid "Structure Fuel"
 msgstr ""
 
-#: assets/models/assets.py:147
+#: assets/models/assets.py:157
 msgid "Structure Inactive"
 msgstr ""
 
-#: assets/models/assets.py:148
+#: assets/models/assets.py:158
 msgid "Structure Offline"
 msgstr ""
 
-#: assets/models/assets.py:149
+#: assets/models/assets.py:159
 msgid "Sub System Bay"
 msgstr ""
 
-#: assets/models/assets.py:150
+#: assets/models/assets.py:160
 msgid "Sub System Slot 0"
 msgstr ""
 
-#: assets/models/assets.py:151
+#: assets/models/assets.py:161
 msgid "Sub System Slot 1"
 msgstr ""
 
-#: assets/models/assets.py:152
+#: assets/models/assets.py:162
 msgid "Sub System Slot 2"
 msgstr ""
 
-#: assets/models/assets.py:153
+#: assets/models/assets.py:163
 msgid "Sub System Slot 3"
 msgstr ""
 
-#: assets/models/assets.py:154
+#: assets/models/assets.py:164
 msgid "Sub System Slot 4"
 msgstr ""
 
-#: assets/models/assets.py:155
+#: assets/models/assets.py:165
 msgid "Sub System Slot 5"
 msgstr ""
 
-#: assets/models/assets.py:156
+#: assets/models/assets.py:166
 msgid "Sub System Slot 6"
 msgstr ""
 
-#: assets/models/assets.py:157
+#: assets/models/assets.py:167
 msgid "Sub System Slot 7"
 msgstr ""
 
-#: assets/models/assets.py:158
+#: assets/models/assets.py:168
 msgid "Unlocked item, can be moved"
 msgstr ""
 
-#: assets/models/assets.py:159
+#: assets/models/assets.py:169
 msgid "Wallet"
 msgstr ""
 
-#: assets/models/assets.py:160
+#: assets/models/assets.py:170
 msgid "Wardrobe"
 msgstr ""
 
-#: assets/models/assets.py:161
+#: assets/models/assets.py:171
 msgid "undefined"
 msgstr ""
 

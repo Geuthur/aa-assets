@@ -28,12 +28,14 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [0.5.2] - 2026-12-27
+
 ### Changed
 
-- [CHANGE] ESI compatibility date raised to `2026-11-19`
-- [CHANGE] The translation scanner strips TypeScript with Vite; the unmaintained `i18next-scanner-typescript` is removed
-- [CHANGE] CI: pull requests test the required combinations and Python 3.14 (6 jobs instead of 17); all combinations, Alliance Auth 6 and the migration check run weekly, by hand and in release pull requests
-- [CHANGE] Ruff replaces flake8, isort, black, pyupgrade, yesqa, black-disable-checker, pygrep-hooks and the pre-commit hooks `check-ast`, `debug-statements` and `check-builtin-literals`; `.flake8` and `.isort.cfg` move to `.ruff.toml`; pylint runs on all CPU cores (`--jobs=0`)
+- ESI compatibility date raised to `2026-11-19`
+- The translation scanner strips TypeScript with Vite; the unmaintained `i18next-scanner-typescript` is removed
+- CI: pull requests test the required combinations and Python 3.14 (6 jobs instead of 17); all combinations, Alliance Auth 6 and the migration check run weekly, by hand and in release pull requests
+- Ruff replaces flake8, isort, black, pyupgrade, yesqa, black-disable-checker, pygrep-hooks and the pre-commit hooks `check-ast`, `debug-statements` and `check-builtin-literals`; `.flake8` and `.isort.cfg` move to `.ruff.toml`; pylint runs on all CPU cores (`--jobs=0`)
 
 ## [0.5.1] - 2026-12-20
 
@@ -202,4 +204,5 @@ Restart your Auth via `supervisor` after running these commands
 [0.4.1]: https://github.com/Geuthur/aa-assets/compare/v0.4.0...v0.4.1 "v0.4.1"
 [0.5.0]: https://github.com/Geuthur/aa-assets/compare/v0.4.1...v0.5.0 "v0.5.0"
 [0.5.1]: https://github.com/Geuthur/aa-assets/compare/v0.5.0...v0.5.1 "v0.5.1"
-[in development]: https://github.com/Geuthur/aa-assets/compare/v0.5.1...HEAD "In Development"
+[0.5.2]: https://github.com/Geuthur/aa-assets/compare/v0.5.1...v0.5.2 "v0.5.2"
+[in development]: https://github.com/Geuthur/aa-assets/compare/v0.5.2...HEAD "In Development"
