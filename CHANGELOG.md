@@ -28,6 +28,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- Development dependencies: `minimatch` 11.0.10 → 11.0.31 in the root lockfile (Dependabot alert GHSA-p9q2-3w37-w9wr, CPU DoS); the app itself is not affected
+
 ## [0.5.2] - 2026-12-27
 
 ### Changed
